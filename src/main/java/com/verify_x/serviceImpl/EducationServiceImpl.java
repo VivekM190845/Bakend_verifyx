@@ -46,6 +46,7 @@ public class EducationServiceImpl implements EducationService {
             "image/png",
             "image/jpg"
     );
+
     private Candidate getLoggedInCandidate() {
 
         Authentication authentication =
@@ -132,6 +133,7 @@ public class EducationServiceImpl implements EducationService {
 //                )
                 .build();
     }
+
     private void validateFile(MultipartFile file) {
 
         // File is optional during update
@@ -178,6 +180,7 @@ public class EducationServiceImpl implements EducationService {
         fileNameSetter.accept(file.getOriginalFilename());
         contentTypeSetter.accept(file.getContentType());
     }
+
     private void mapRequestToEntity(
             Education education,
             EducationRequest request) throws IOException {
@@ -347,6 +350,7 @@ public class EducationServiceImpl implements EducationService {
 
         return copy;
     }
+
     private Map<String, String> parseJsonSafely(String geminiResponse) {
         if (geminiResponse == null || geminiResponse.isBlank()) return new java.util.LinkedHashMap<>();
         int start = geminiResponse.indexOf('{');
@@ -355,7 +359,8 @@ public class EducationServiceImpl implements EducationService {
         try {
             return objectMapper.readValue(
                     geminiResponse.substring(start, end + 1),
-                    new com.fasterxml.jackson.core.type.TypeReference<java.util.LinkedHashMap<String, String>>() {});
+                    new com.fasterxml.jackson.core.type.TypeReference<java.util.LinkedHashMap<String, String>>() {
+                    });
         } catch (Exception e) {
             log.error("Failed to parse Gemini JSON: {}", geminiResponse, e);
             return new java.util.LinkedHashMap<>();
@@ -377,7 +382,7 @@ public class EducationServiceImpl implements EducationService {
             case TWELFTH_MARKS_CARD -> {
                 setIfPresent(f, "twelfthInstitutionName", education::setTwelfthInstitutionName);
                 setIfPresent(f, "twelfthBoardUniversity", education::setTwelfthBoardUniversity);
-                   setIfPresent(f, "twelfthLocation", education::setTwelfthLocation);
+                setIfPresent(f, "twelfthLocation", education::setTwelfthLocation);
 //                setEnumIfPresent(f, "twelfthStream", education::setTwelfthStream, com.verify_x.enums.StreamType.class);
                 setIfPresent(f, "twelfthRegistrationNumber", education::setTwelfthRegistrationNumber);
                 setIntIfPresent(f, "twelfthPassingYear", education::setTwelfthPassingYear);
@@ -531,6 +536,7 @@ public class EducationServiceImpl implements EducationService {
 
         applyExtractedFields(education, type, fields);
     }
+
     @Override
     @Transactional
     public EducationResponse updateEducation(
@@ -620,6 +626,7 @@ public class EducationServiceImpl implements EducationService {
             );
         }
     }
+
     private void updateEducationFields(
             Education education,
             EducationRequest request) {
@@ -704,9 +711,9 @@ public class EducationServiceImpl implements EducationService {
                 !request.getDegreeName().isBlank()) {
 
             education.setDegreeName(
-                    request.getDegreeName()
-            );
+                    request.getDegreeName());
         }
+
 
         if (request.getMastersDegree() != null &&
                 !request.getMastersDegree().isBlank()) {
@@ -714,6 +721,15 @@ public class EducationServiceImpl implements EducationService {
             education.setMastersDegree(
                     request.getMastersDegree()
             );
+        }
+
+        if (request.getMastersCollege() != null &&
+                !request.getMastersCollege().isBlank()) {
+            education.setMastersCollege(request.getMastersCollege());
+        }
+
+        if (request.getMastersStartYear() != null) {
+            education.setMastersStartYear(request.getMastersStartYear());
         }
     }
 

@@ -9,6 +9,7 @@ import com.verify_x.services.CandidateToolPlatformService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -82,7 +83,8 @@ public class CandidateToolPlatformController {
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
     addToolPlatforms(
             @Valid
-            @RequestBody
+            @ParameterObject
+            @ModelAttribute
             UpdateToolPlatformRequestDto request) {
 
         return ResponseEntity.ok(
@@ -102,7 +104,8 @@ public class CandidateToolPlatformController {
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
     updateToolPlatforms(
             @Valid
-            @RequestBody
+            @ParameterObject
+            @ModelAttribute
             UpdateToolPlatformRequestDto request) {
 
         return ResponseEntity.ok(

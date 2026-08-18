@@ -17,10 +17,6 @@ public class HRDashboardController {
 
     private final HRDashboardService hrDashboardService;
 
-    /**
-     * Dashboard Report
-     * GET : /api/hr/dashboard/report
-     */
     @GetMapping("/report")
     public ResponseEntity<HRDashboardResponseDto> getDashboardReport() {
 
@@ -28,11 +24,7 @@ public class HRDashboardController {
                 hrDashboardService.getDashboardReport()
         );
     }
-
-    /**
-     * Recent Applications
-     * GET : /api/hr/dashboard/candidates
-     */
+    //
     @GetMapping("/candidates")
     public ResponseEntity<List<HRCandidateDashboardDto>> getAllCandidates() {
 

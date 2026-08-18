@@ -80,7 +80,8 @@ public class CandidateSkillController {
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     updateTechnicalSkills(
             @Valid
-            @RequestBody
+            @ParameterObject
+            @ModelAttribute
             UpdateTechnicalSkillRequestDto request) {
 
         return ResponseEntity.ok(

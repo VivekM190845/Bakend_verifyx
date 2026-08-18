@@ -19,9 +19,6 @@ public class HRDocumentReviewController {
 
     private final HRDocumentReviewService hrDocumentReviewService;
 
-    /**
-     * Get all documents of a candidate
-     */
     @GetMapping("/{candidateId}")
     public ResponseEntity<HRDocumentReviewDto> getCandidateDocuments(
             @PathVariable Long candidateId) {
@@ -31,9 +28,7 @@ public class HRDocumentReviewController {
         );
     }
 
-    /**
-     * View one document
-     */
+
     @GetMapping("/document/{documentId}")
     public ResponseEntity<Resource> viewDocument(
             @PathVariable Long documentId) {
@@ -52,9 +47,7 @@ public class HRDocumentReviewController {
                 .body(resource);
     }
 
-    /**
-     * Verify one document
-     */
+
     @PutMapping("/verify/{documentId}")
     public ResponseEntity<String> verifyDocument(
             @PathVariable Long documentId) {
@@ -64,9 +57,6 @@ public class HRDocumentReviewController {
         return ResponseEntity.ok("Document verified successfully.");
     }
 
-    /**
-     * Reject one document
-     */
     @PutMapping("/reject/{documentId}")
     public ResponseEntity<String> rejectDocument(
             @PathVariable Long documentId,

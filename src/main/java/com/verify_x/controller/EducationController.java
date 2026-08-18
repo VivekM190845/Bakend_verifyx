@@ -102,13 +102,16 @@ public class EducationController {
     @Operation(summary = "Update existing education details")
     public ResponseEntity<ApiResponse<EducationResponse>> updateEducation(
             @ParameterObject
-            @ModelAttribute EducationRequest request) {
+            @ModelAttribute EducationRequest request,@RequestParam(value = "tenthMarksCard", required = false) MultipartFile tenthMarksCard,
+            @RequestParam(value = "twelfthMarksCard", required = false) MultipartFile twelfthMarksCard,
+            @RequestParam(value = "degreeCertificate", required = false) MultipartFile degreeCertificate,
+            @RequestParam(value = "mastersMarksCard", required = false) MultipartFile mastersMarksCard) {
 
         return ResponseEntity.ok(
                 ApiResponse.<EducationResponse>builder()
                         .success(true)
                         .message("Education details updated successfully.")
-                        .data(educationService.updateEducation(request))
+                        .data(educationService.updateEducation(request, tenthMarksCard, twelfthMarksCard, degreeCertificate, mastersMarksCard))
                         .build()
         );
     }

@@ -34,9 +34,15 @@ public interface EducationService {
             MultipartFile degreeCertificate,
             MultipartFile mastersMarksCard);
 
-    EducationResponse updateEducation(EducationRequest request);
+//    EducationResponse updateEducation(EducationRequest request);
 
     EducationResponse getMyEducation();
 
     void deleteEducation();
+
+   EducationResponse updateEducation(EducationRequest request,
+                                      MultipartFile tenthMarksCard,
+                                      MultipartFile twelfthMarksCard,
+                                      MultipartFile degreeCertificate,
+                                      MultipartFile mastersMarksCard);
 }

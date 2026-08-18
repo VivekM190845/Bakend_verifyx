@@ -517,6 +517,11 @@ public class EducationServiceImpl implements EducationService {
         return mapToResponse(saved);
     }
 
+//    @Override
+//    public EducationResponse updateEducation(EducationRequest request) {
+//        return null;
+//    }
+
     private void processAndApply(Education education, MultipartFile file, EducationDocumentType type) {
 
         validateFile(file);
@@ -527,7 +532,11 @@ public class EducationServiceImpl implements EducationService {
         applyExtractedFields(education, type, fields);
     }
     @Override
-    public EducationResponse updateEducation(EducationRequest request) {
+    public EducationResponse updateEducation(EducationRequest request,
+                                             MultipartFile tenthMarksCard,
+                                             MultipartFile twelfthMarksCard,
+                                             MultipartFile degreeCertificate,
+                                             MultipartFile mastersMarksCard) {
 
         try {
 

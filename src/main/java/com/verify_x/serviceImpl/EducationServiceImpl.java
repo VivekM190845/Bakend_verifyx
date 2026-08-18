@@ -532,11 +532,13 @@ public class EducationServiceImpl implements EducationService {
         applyExtractedFields(education, type, fields);
     }
     @Override
-    public EducationResponse updateEducation(EducationRequest request,
-                                             MultipartFile tenthMarksCard,
-                                             MultipartFile twelfthMarksCard,
-                                             MultipartFile degreeCertificate,
-                                             MultipartFile mastersMarksCard) {
+    @Transactional
+    public EducationResponse updateEducation(
+            EducationRequest request,
+            MultipartFile tenthMarksCard,
+            MultipartFile twelfthMarksCard,
+            MultipartFile degreeCertificate,
+            MultipartFile mastersMarksCard) {
 
         try {
 
@@ -545,21 +547,173 @@ public class EducationServiceImpl implements EducationService {
             Education education = educationRepository
                     .findByCandidate(candidate)
                     .orElseThrow(() ->
-                            new ResourceNotFoundException("Education details not found. Save first before updating."));
+                            new ResourceNotFoundException(
+                                    "Education details not found. Save first before updating."
+                            )
+                    );
 
-            mapRequestToEntity(education, request);
+            if (request == null) {
+                throw new BadRequestException(
+                        "Education details are required."
+                );
+            }
 
-            Education updatedEducation = educationRepository.save(education);
+            // Update ONLY fields provided in request
+            updateEducationFields(education, request);
 
-            log.info("Education details updated for candidate {}", candidate.getId());
+            // Update 10th marks card only if new file is provided
+            if (tenthMarksCard != null &&
+                    !tenthMarksCard.isEmpty()) {
+
+                education.setTenthMarksCard(
+                        tenthMarksCard.getBytes()
+                );
+            }
+
+            // Update 12th marks card only if new file is provided
+            if (twelfthMarksCard != null &&
+                    !twelfthMarksCard.isEmpty()) {
+
+                education.setTwelfthMarksCard(
+                        twelfthMarksCard.getBytes()
+                );
+            }
+
+            // Update degree certificate only if new file is provided
+            if (degreeCertificate != null &&
+                    !degreeCertificate.isEmpty()) {
+
+                education.setDegreeCertificate(
+                        degreeCertificate.getBytes()
+                );
+            }
+
+            // Update masters marks card only if new file is provided
+            if (mastersMarksCard != null &&
+                    !mastersMarksCard.isEmpty()) {
+
+                education.setMastersMarksCard(
+                        mastersMarksCard.getBytes()
+                );
+            }
+
+            Education updatedEducation =
+                    educationRepository.save(education);
+
+            log.info(
+                    "Education details updated for candidate {}",
+                    candidate.getId()
+            );
 
             return mapToResponse(updatedEducation);
 
         } catch (IOException ex) {
 
-            log.error("Failed to update education details.", ex);
+            log.error(
+                    "Failed to update education details.",
+                    ex
+            );
 
-            throw new RuntimeException("Unable to update education details.", ex);
+            throw new RuntimeException(
+                    "Unable to update education details.",
+                    ex
+            );
+        }
+    }
+    private void updateEducationFields(
+            Education education,
+            EducationRequest request) {
+
+        // Example:
+        // Only update when value is provided.
+        // If null, old database value remains unchanged.
+
+        if (request.getTenthPercentage() != null) {
+            education.setTenthPercentage(
+                    request.getTenthPercentage()
+            );
+        }
+
+        if (request.getTwelfthPercentage() != null) {
+            education.setTwelfthPercentage(
+                    request.getTwelfthPercentage()
+            );
+        }
+
+        if (request.getDegreePercentage() != null) {
+            education.setDegreePercentage(
+                    request.getDegreePercentage()
+            );
+        }
+
+        if (request.getMastersPercentage() != null) {
+            education.setMastersPercentage(
+                    request.getMastersPercentage()
+            );
+        }
+
+        if (request.getTenthPassingYear() != null) {
+            education.setTenthPassingYear(
+                    request.getTenthPassingYear()
+            );
+        }
+
+        if (request.getTwelfthPassingYear() != null) {
+            education.setTwelfthPassingYear(
+                    request.getTwelfthPassingYear()
+            );
+        }
+
+        if (request.getDegreeEndYear() != null) {
+            education.setDegreeEndYear(
+                    request.getDegreeEndYear()
+            );
+        }
+
+        if (request.getMastersEndYear() != null) {
+            education.setMastersEndYear(
+                    request.getMastersEndYear()
+            );
+        }
+
+        if (request.getTenthBoard() != null &&
+                !request.getTenthBoard().isBlank()) {
+
+            education.setTenthBoard(
+                    request.getTenthBoard()
+            );
+        }
+
+        if (request.getTwelfthBoardUniversity() != null &&
+                !request.getTwelfthBoardUniversity().isBlank()) {
+
+            education.setTwelfthBoardUniversity(
+                    request.getTwelfthBoardUniversity()
+            );
+        }
+
+        if (request.getUniversityName() != null &&
+                !request.getUniversityName().isBlank()) {
+
+            education.setUniversityName(
+                    request.getUniversityName()
+            );
+        }
+
+        if (request.getDegreeName() != null &&
+                !request.getDegreeName().isBlank()) {
+
+            education.setDegreeName(
+                    request.getDegreeName()
+            );
+        }
+
+        if (request.getMastersDegree() != null &&
+                !request.getMastersDegree().isBlank()) {
+
+            education.setMastersDegree(
+                    request.getMastersDegree()
+            );
         }
     }
 

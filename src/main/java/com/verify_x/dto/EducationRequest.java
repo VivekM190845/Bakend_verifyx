@@ -66,6 +66,8 @@ public class EducationRequest {
     private MultipartFile mastersMarksCard;
 
 
+
+
     //Skills
 //    private Set<TechnicalSkill> technicalSkills;
 //    private List<TechnicalSkill> technicalSkills;

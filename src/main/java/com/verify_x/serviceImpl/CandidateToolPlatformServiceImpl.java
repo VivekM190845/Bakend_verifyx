@@ -39,8 +39,7 @@ public class CandidateToolPlatformServiceImpl
     public ToolPlatformResponseDto addToolPlatforms(
             UpdateToolPlatformRequestDto request) {
 
-        Candidate candidate =
-                getLoggedInCandidate();
+        Candidate candidate = getLoggedInCandidate();
 
         if (request == null ||
                 request.getToolPlatforms() == null ||
@@ -58,17 +57,14 @@ public class CandidateToolPlatformServiceImpl
                         .distinct()
                         .toList();
 
-        // Validate tools according to applied role
-        validateToolsBelongToRole(
-                requestedTools,
-                candidate.getAppliedRole()
-        );
+        // No role-based validation
+        // Candidate can add ANY ToolPlatform
 
         // Get existing selected tools
         Set<ToolPlatform> existingTools =
                 getSelectedTools(candidate);
 
-        // Add new tools
+        // Add new tools without deleting existing tools
         existingTools.addAll(requestedTools);
 
         // Save
@@ -128,14 +124,14 @@ public class CandidateToolPlatformServiceImpl
 public ToolPlatformResponseDto updateToolPlatforms(
         UpdateToolPlatformRequestDto request) {
 
-    Candidate candidate =
-            getLoggedInCandidate();
+    Candidate candidate = getLoggedInCandidate();
 
     if (request == null ||
-            request.getToolPlatforms() == null) {
+            request.getToolPlatforms() == null ||
+            request.getToolPlatforms().isEmpty()) {
 
         throw new BadRequestException(
-                "Tools and platforms are required."
+                "At least one tool/platform is required."
         );
     }
 
@@ -146,21 +142,16 @@ public ToolPlatformResponseDto updateToolPlatforms(
                     .distinct()
                     .toList();
 
-    // Validate tools according to applied role
-    validateToolsBelongToRole(
-            requestedTools,
-            candidate.getAppliedRole()
-    );
+    // Allow ANY tool/platform
+    // No role validation
 
-    Set<ToolPlatform> uniqueTools =
-            new LinkedHashSet<>(
-                    requestedTools
-            );
+    Set<ToolPlatform> existingTools =
+            getSelectedTools(candidate);
 
-    // Replace existing tools
-    candidate.setToolPlatforms(
-            uniqueTools
-    );
+    // Add/update without deleting previous tools
+    existingTools.addAll(requestedTools);
+
+    candidate.setToolPlatforms(existingTools);
 
     candidateRepository.save(candidate);
 

@@ -42,16 +42,8 @@ public class OfferLetter {
     @Column(length = 150)
     private String designation;
 
-    /**
-     * CTC in LPA.
-     *
-     * Example:
-     * 7.50 = 7.5 LPA
-     */
-    @Column(
-            precision = 12,
-            scale = 2
-    )
+    //ctc in LPA with precision and scale 7.50 ==7.5 LPA
+    @Column(precision = 12, scale = 2)
     private BigDecimal ctc;
 
     @Column(nullable = false)

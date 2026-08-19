@@ -9,14 +9,9 @@ import java.util.Optional;
 public interface OfferLetterRepository
         extends JpaRepository<OfferLetter, Long> {
 
-    List<OfferLetter> findByCandidateIdOrderByCreatedAtDesc(
-            Long candidateId
-    );
+    List<OfferLetter> findByCandidateIdOrderByCreatedAtDesc(Long candidateId);
 
-    Optional<OfferLetter> findByIdAndCandidateId(
-            Long id,
-            Long candidateId
-    );
+    Optional<OfferLetter> findByIdAndCandidateId(Long id, Long candidateId);
 
     long countByCandidateId(Long candidateId);
 }

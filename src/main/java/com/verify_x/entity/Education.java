@@ -28,10 +28,6 @@ public class Education {
     @JoinColumn(name = "candidate_id", nullable = false, unique = true)
     private Candidate candidate;
 
-
-
-//    @Enumerated(EnumType.STRING)
-//    private BoardType tenthBoard;
 //10th
     private String tenthSchoolName;
     private String tenthBoard;
@@ -73,9 +69,6 @@ public class Education {
     private Integer degreeStartYear;
     private Integer degreeEndYear;
     private Double degreePercentage;
-
-//    @Enumerated(EnumType.STRING)
-//    private BacklogStatus backlogStatus;
     private String degreeCertificateName;
     private String degreeCertificateContentType;
     @Lob
@@ -99,8 +92,6 @@ public class Education {
     @Column(nullable = true)
     private String mastersRegistrationNumber;
 
-//    @Enumerated(EnumType.STRING)
-//    private ModeOfStudy modeOfStudy;
     @Column(nullable = true)
     private String mastersLocation;
 
@@ -122,16 +113,6 @@ public class Education {
     @Lob
     @Column(columnDefinition = "LONGBLOB",nullable = true)
     private byte[] mastersMarksCard;
-
-//    @Column(nullable = true)
-//    private String mastersDegreeCertificateName;
-
-//    @Column(nullable = true)
-//    private String mastersDegreeCertificateContentType;
-
-//    @Lob
-//    @Column(columnDefinition = "LONGBLOB",nullable = true)
-//    private byte[] mastersDegreeCertificate;
 
 
     @CreationTimestamp

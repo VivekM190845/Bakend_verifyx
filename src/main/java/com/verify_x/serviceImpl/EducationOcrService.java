@@ -126,8 +126,7 @@ public class EducationOcrService {
             String value = fields.get(key);
             if (value == null || value.isBlank()) {
                 missing.add(key);
-                fields.putIfAbsent(key, "");
-            }
+                fields.putIfAbsent(key, "");}
         }
 
         boolean complete = missing.isEmpty();

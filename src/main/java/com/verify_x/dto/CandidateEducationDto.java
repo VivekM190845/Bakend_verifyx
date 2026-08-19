@@ -25,8 +25,4 @@ public class CandidateEducationDto {
     private Double percentage;
 
     private List<TechnicalSkill> technicalSkills;
-//
-//    private List<SoftSkill> softSkills;
-//
-//    private List<Language> languages;
 }

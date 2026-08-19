@@ -23,9 +23,6 @@ public class CandidateProfileController {
 
     private final CandidateService candidateService;
 
-    /**
-     * Get Candidate Profile
-     */
     @GetMapping("/profile")
     public ResponseEntity<ApiResponse<CandidateProfileDto>> getProfile() {
 
@@ -46,9 +43,6 @@ public class CandidateProfileController {
         );
     }
 
-    /**
-     * Save Candidate Profile
-     */
     @PostMapping("/profile")
     public ResponseEntity<ApiResponse<CandidateProfileDto>> saveProfile(
             @Valid @RequestBody CandidateProfileDto dto) {
@@ -73,9 +67,6 @@ public class CandidateProfileController {
                 );
     }
 
-    /**
-     * Update Candidate Profile
-     */
     @PutMapping("/profile")
     public ResponseEntity<ApiResponse<CandidateProfileDto>> updateProfile(
             @Valid @RequestBody CandidateProfileDto dto) {

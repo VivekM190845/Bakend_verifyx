@@ -37,10 +37,6 @@ public class Candidate {
     @Column(nullable = false)
     private String password;
 
-    // =========================================================
-    // APPLIED ROLE
-    // =========================================================
-
     public enum AppliedRole {
         FRONTEND_DEVELOPER,
         BACKEND_DEVELOPER,

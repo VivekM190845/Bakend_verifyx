@@ -25,15 +25,11 @@ public class CandidateDocumentController {
 
     private final CandidateDocumentService candidateDocumentService;
 
-    @PostMapping(
-            value="/upload",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+    @PostMapping(value="/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('CANDIDATE')")
     public ResponseEntity<ApiResponse<String>> uploadDocuments(
 
-            @ModelAttribute CandidateDocumentRequest request
-    ) {
+            @ModelAttribute CandidateDocumentRequest request) {
 
         candidateDocumentService.uploadDocuments(request);
 
@@ -41,32 +37,22 @@ public class CandidateDocumentController {
 
                 ApiResponse.success(
                         "Documents uploaded successfully.",
-                        null
-                )
-        );
+                        null));
     }
 
-    @PutMapping(
-            value="/re-upload",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
+    @PutMapping(value="/re-upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('CANDIDATE')")
     public ResponseEntity<ApiResponse<String>> reUploadDocuments(
 
-            @ModelAttribute CandidateDocumentRequest request
-    ) {
-
+            @ModelAttribute CandidateDocumentRequest request)
+    {
         candidateDocumentService.reUploadDocuments(request);
 
         return ResponseEntity.ok(
-
                 ApiResponse.success(
                         "Documents re-uploaded successfully.",
-                        null
-                )
-        );
+                        null));
     }
-
 
 
     @PreAuthorize("hasRole('CANDIDATE')")
@@ -77,7 +63,6 @@ public class CandidateDocumentController {
                 candidateDocumentService.getMyDocuments());
 
     }
-
 
     @PreAuthorize("hasAnyRole('CANDIDATE','HR','ADMIN')")
     @GetMapping("/view/{documentId}")

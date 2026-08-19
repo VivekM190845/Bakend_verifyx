@@ -208,34 +208,13 @@ public class CandidateManagementServiceImpl
 //profile details for the candidate
         CandidateProfileDto profile =
                 CandidateProfileDto.builder()
-
-                        .username(
-                                candidate.getUsername()
-                        )
-
-                        .email(
-                                candidate.getEmail()
-                        )
-
-                        .phoneNumber(
-                                candidate.getPhoneNumber()
-                        )
-
-                        .address(
-                                candidate.getAddress()
-                        )
-
-                        .panNumber(
-                                candidate.getPanNumber()
-                        )
-
-                        .aadhaarNumber(
-                                candidate.getAadhaarNumber()
-                        )
-
-                        .candidateType(
-                                candidate.getCandidateType()
-                        )
+                        .username(candidate.getUsername())
+                        .email(candidate.getEmail())
+                        .phoneNumber(candidate.getPhoneNumber())
+                        .address(candidate.getAddress())
+                        .panNumber(candidate.getPanNumber())
+                        .aadhaarNumber(candidate.getAadhaarNumber())
+                        .candidateType(candidate.getCandidateType())
 
                         .build();
 

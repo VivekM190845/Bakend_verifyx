@@ -24,17 +24,9 @@ public class Employment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /*
-     * Candidate Mapping
-     */
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "candidate_id", nullable = false, unique = true)
     private Candidate candidate;
-
-    /*
-     * Previous Employment Details
-     */
 
     private String previousCompanyName;
 
@@ -56,10 +48,6 @@ public class Employment {
 
     private LocalDateTime uanVerifiedAt;
 
-    /*
-     * Current Employment Details
-     */
-
     @Enumerated(EnumType.STRING)
     private EmploymentStatus employmentStatus;
 
@@ -71,10 +59,6 @@ public class Employment {
 
     private Integer noticePeriod;
 
-    /*
-     * Offer Letter Details
-     */
-
     @Enumerated(EnumType.STRING)
     private OfferLetterStatus offerLetterStatus;
 //
@@ -85,10 +69,6 @@ public class Employment {
 //    private LocalDate joiningDate;
 //
 //    private String offerReferenceNumber;
-
-    /*
-     * Audit Fields
-     */
 
     @CreationTimestamp
     private LocalDateTime createdAt;

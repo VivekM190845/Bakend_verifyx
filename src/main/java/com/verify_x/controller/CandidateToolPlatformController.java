@@ -23,10 +23,6 @@ public class CandidateToolPlatformController {
 
     private final CandidateToolPlatformService candidateToolPlatformService;
 
-    // =========================================================
-    // GET ALL
-    // =========================================================
-
     @GetMapping
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
     getToolPlatforms() {
@@ -38,10 +34,6 @@ public class CandidateToolPlatformController {
                 )
         );
     }
-
-    // =========================================================
-    // SEARCH
-    // =========================================================
 
     @GetMapping("/search")
     public ResponseEntity<ApiResponse<List<ToolPlatform>>>
@@ -58,10 +50,6 @@ public class CandidateToolPlatformController {
         );
     }
 
-    // =========================================================
-    // RECOMMENDED
-    // =========================================================
-
     @GetMapping("/recommended")
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
     getRecommendedToolPlatforms() {
@@ -74,10 +62,6 @@ public class CandidateToolPlatformController {
                 )
         );
     }
-
-    // =========================================================
-    // POST - ADD TO EXISTING TOOLS
-    // =========================================================
 
     @PostMapping
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
@@ -96,10 +80,6 @@ public class CandidateToolPlatformController {
         );
     }
 
-    // =========================================================
-    // PUT - REPLACE / UPDATE TOOLS
-    // =========================================================
-
     @PutMapping
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>
     updateToolPlatforms(
@@ -117,9 +97,6 @@ public class CandidateToolPlatformController {
         );
     }
 
-    // =========================================================
-    // DELETE - REMOVE SINGLE TOOL
-    // =========================================================
 
     @DeleteMapping("/{toolPlatform}")
     public ResponseEntity<ApiResponse<ToolPlatformResponseDto>>

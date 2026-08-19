@@ -20,15 +20,6 @@ public class ApiResponse<T> {
     private T data;
     private LocalDateTime timeStamp;
 
-//    public ApiResponse(boolean b, String candidateProfileFetchedSuccessfully, CandidateProfileDto profile) {
-//    }
-//
-//    public ApiResponse(boolean b, String educationFetchedSuccessfully, CandidateEducationDto dto) {
-//    }
-//
-//    public ApiResponse(boolean b, String s, CandidateDocumentDto document) {
-//    }
-
     public ApiResponse(boolean b, String s, CandidateDocument document) {
     }
 

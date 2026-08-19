@@ -37,9 +37,6 @@ public class OfferLetterServiceImpl
 
     private final CandidateRepository candidateRepository;
 
-    // =========================================================
-    // CREATE
-    // =========================================================
 
     @Override
     public OfferLetterResponseDTO createOfferLetter(
@@ -90,10 +87,6 @@ public class OfferLetterServiceImpl
         return mapToResponse(saved);
     }
 
-    // =========================================================
-    // GET ALL
-    // =========================================================
-
     @Override
     @Transactional(readOnly = true)
     public List<OfferLetterResponseDTO> getOfferLetters(
@@ -108,10 +101,6 @@ public class OfferLetterServiceImpl
                 .map(this::mapToResponse)
                 .toList();
     }
-
-    // =========================================================
-    // GET ONE
-    // =========================================================
 
     @Override
     @Transactional(readOnly = true)
@@ -128,10 +117,6 @@ public class OfferLetterServiceImpl
 
         return mapToResponse(offerLetter);
     }
-
-    // =========================================================
-    // UPDATE
-    // =========================================================
 
     @Override
     public OfferLetterResponseDTO updateOfferLetter(
@@ -185,10 +170,6 @@ public class OfferLetterServiceImpl
         return mapToResponse(updated);
     }
 
-    // =========================================================
-    // DELETE
-    // =========================================================
-
     @Override
     public void deleteOfferLetter(
             Long candidateId,
@@ -204,9 +185,6 @@ public class OfferLetterServiceImpl
         offerLetterRepository.delete(offerLetter);
     }
 
-    // =========================================================
-    // DOWNLOAD
-    // =========================================================
 
     @Override
     @Transactional(readOnly = true)
@@ -237,10 +215,6 @@ public class OfferLetterServiceImpl
         );
     }
 
-    // =========================================================
-    // FIND ENTITY
-    // =========================================================
-
     private OfferLetter getOfferLetterEntity(
             Long candidateId,
             Long offerLetterId
@@ -261,10 +235,6 @@ public class OfferLetterServiceImpl
                 );
     }
 
-    // =========================================================
-    // VALIDATE CANDIDATE
-    // =========================================================
-
     private void validateCandidateExists(
             Long candidateId
     ) {
@@ -278,9 +248,6 @@ public class OfferLetterServiceImpl
         }
     }
 
-    // =========================================================
-    // VALIDATE DATES
-    // =========================================================
 
     private void validateDates(
             OfferLetterRequestDTO request
@@ -296,10 +263,6 @@ public class OfferLetterServiceImpl
             );
         }
     }
-
-    // =========================================================
-    // FILE VALIDATION
-    // =========================================================
 
     private void validateFile(
             MultipartFile file
@@ -330,10 +293,6 @@ public class OfferLetterServiceImpl
             );
         }
     }
-
-    // =========================================================
-    // STORE FILE
-    // =========================================================
 
     private void storeFile(
             OfferLetter offerLetter,
@@ -369,9 +328,6 @@ public class OfferLetterServiceImpl
         }
     }
 
-    // =========================================================
-    // RESPONSE MAPPER
-    // =========================================================
 
     private OfferLetterResponseDTO mapToResponse(
             OfferLetter offerLetter

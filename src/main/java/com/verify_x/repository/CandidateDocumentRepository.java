@@ -12,38 +12,22 @@ import java.util.Optional;
 
 @Repository
 public interface CandidateDocumentRepository extends JpaRepository<CandidateDocument, Long>{
-    // Get all documents of a candidate
+
     List<CandidateDocument> findByCandidate(Candidate candidate);
 
-    // Find one document by candidate and type
-    Optional<CandidateDocument> findByCandidateAndDocumentType(
-            Candidate candidate,
-            DocumentType documentType
-    );
+    Optional<CandidateDocument> findByCandidateAndDocumentType(Candidate candidate, DocumentType documentType);
 
-    // Find all documents using candidate id
     List<CandidateDocument> findByCandidateId(Long candidateId);
 
-    // Find documents by verification status
     List<CandidateDocument> findByStatus(DocumentStatus status);
 
-    // HR Search
     List<CandidateDocument> findByCandidateUsernameContainingIgnoreCaseOrCandidateEmailContainingIgnoreCase(
             String username,
-            String email
-    );
+            String email);
 
-    // Check duplicate upload
-    boolean existsByCandidateAndDocumentType(
-            Candidate candidate,
-            DocumentType documentType
-    );
+    boolean existsByCandidateAndDocumentType(Candidate candidate, DocumentType documentType);
 
-    // Delete candidate document
-    void deleteByCandidateAndDocumentType(
-            Candidate candidate,
-            DocumentType documentType
-    );
+    void deleteByCandidateAndDocumentType(Candidate candidate, DocumentType documentType);
 
     // Reports Dashboard
     long countByStatus(DocumentStatus status);

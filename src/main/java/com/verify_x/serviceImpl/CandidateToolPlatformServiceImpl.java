@@ -232,10 +232,6 @@ public ToolPlatformResponseDto updateToolPlatforms(
                 .build();
     }
 
-    // =========================================================
-    // REMOVE
-    // =========================================================
-
     @Override
     public ToolPlatformResponseDto removeToolPlatform(
             ToolPlatform toolPlatform) {

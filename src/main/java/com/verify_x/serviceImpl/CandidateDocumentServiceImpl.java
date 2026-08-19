@@ -47,10 +47,6 @@ public class CandidateDocumentServiceImpl implements CandidateDocumentService {
     private final CandidateRepository candidateRepository;
     private final CandidateDocumentRepository candidateDocumentRepository;
 
-    // =========================================================
-    // CONSTANTS
-    // =========================================================
-
     private static final long MAX_FILE_SIZE = 5 * 1024 * 1024;
 
     private static final List<String> ALLOWED_TYPES = List.of(

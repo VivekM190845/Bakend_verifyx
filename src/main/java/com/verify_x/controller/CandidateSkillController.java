@@ -20,7 +20,7 @@ public class CandidateSkillController {
 
     private final CandidateSkillService candidateSkillService;
 
-    // GET ALL TECHNICAL SKILLS
+
     @GetMapping
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     getTechnicalSkills() {
@@ -31,7 +31,7 @@ public class CandidateSkillController {
                         candidateSkillService.getTechnicalSkills()));
     }
 
-    // SEARCH TECHNICAL SKILLS
+
     @GetMapping("/search")
     public ResponseEntity<ApiResponse<List<TechnicalSkill>>>
     searchTechnicalSkills(
@@ -45,7 +45,6 @@ public class CandidateSkillController {
         );
     }
 
-    // GET RECOMMENDED SKILLS
     @GetMapping("/recommended")
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     getRecommendedSkills() {
@@ -58,7 +57,6 @@ public class CandidateSkillController {
         );
     }
 
-    // POST - ADD TECHNICAL SKILLS
     @PostMapping
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     addTechnicalSkills(
@@ -75,7 +73,7 @@ public class CandidateSkillController {
         );
     }
 
-    // PUT - UPDATE / REPLACE TECHNICAL SKILLS
+
     @PutMapping
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     updateTechnicalSkills(
@@ -90,7 +88,6 @@ public class CandidateSkillController {
                         candidateSkillService.updateTechnicalSkills(request)));
     }
 
-    // DELETE - REMOVE SINGLE TECHNICAL SKILL
     @DeleteMapping("/{skill}")
     public ResponseEntity<ApiResponse<TechnicalSkillResponseDto>>
     removeTechnicalSkill(

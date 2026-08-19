@@ -39,10 +39,6 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // =========================================================
-    // CANDIDATE REGISTRATION
-    // =========================================================
-
     @PostMapping("/candidateRegister")
     public ResponseEntity<ApiResponse<String>> registerUser(
             @Valid
@@ -61,9 +57,6 @@ public class AuthController {
                                 .build()
                 );
     }
-    // =========================================================
-    // CANDIDATE LOGIN
-    // =========================================================
 
     @PostMapping("/candidateLogin")
     public ResponseEntity<ApiResponse<LoginResponseDto>> login(
@@ -81,10 +74,7 @@ public class AuthController {
         );
     }
 
-    // =========================================================
-    // CURRENT LOGGED-IN USER
-    // =========================================================
-
+    //current user logged in
     @GetMapping("/me")
     public ResponseEntity<ApiResponse<CurrentUserDto>> currentUser() {
 
@@ -96,10 +86,6 @@ public class AuthController {
                         .build()
         );
     }
-
-    // =========================================================
-    // VERIFY REGISTRATION OTP
-    // =========================================================
 
     @PostMapping("/verify-registration-otp")
     public ResponseEntity<ApiResponse<String>> verifyRegistrationOtp(
@@ -116,10 +102,6 @@ public class AuthController {
                         .build()
         );
     }
-
-    // =========================================================
-    // FORGOT PASSWORD
-    // =========================================================
 
     @PostMapping("/forgot-password")
     public ResponseEntity<ApiResponse<String>> forgotPassword(
@@ -139,10 +121,6 @@ public class AuthController {
         );
     }
 
-    // =========================================================
-    // RESET PASSWORD
-    // =========================================================
-
     @PostMapping("/reset-password")
     public ResponseEntity<ApiResponse<String>> resetPassword(
             @Valid @RequestBody ResetPasswordRequestDto request) {
@@ -158,10 +136,6 @@ public class AuthController {
                         .build()
         );
     }
-
-    // =========================================================
-    // CANDIDATE LOGOUT
-    // =========================================================
 
     @PostMapping("/candidateLogout")
     public ResponseEntity<ApiResponse<String>> logout(
@@ -192,10 +166,6 @@ public class AuthController {
         );
     }
 
-    // =========================================================
-    // HR / ADMIN LOGIN
-    // =========================================================
-
     @PostMapping("/hrLogin")
     public ResponseEntity<ApiResponse<HrLoginResponseDto>> adminLogin(
             @Valid @RequestBody AdminLoginRequestDto request) {
@@ -211,10 +181,6 @@ public class AuthController {
                         .build()
         );
     }
-
-    // =========================================================
-    // HR / ADMIN LOGOUT
-    // =========================================================
 
     @PostMapping("/hrLogout")
     public ResponseEntity<ApiResponse<String>> adminLogout(

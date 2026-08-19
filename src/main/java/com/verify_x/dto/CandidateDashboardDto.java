@@ -11,7 +11,7 @@ import lombok.*;
 @Builder
 public class CandidateDashboardDto {
 
-    // Candidate Information
+
     private Long candidateId;
 
     private String candidateName;
